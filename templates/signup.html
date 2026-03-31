@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register — SENTINEL</title>
+  <meta name="description" content="Register as a new operator on the SENTINEL military detection platform."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body class="auth-page">
+
+<div class="auth-layout">
+  <!-- Left Panel -->
+  <div class="auth-panel">
+    <a href="/" class="auth-back" id="auth-back-signup">← Back</a>
+    <div class="auth-brand">
+      <span class="nav-logo-icon">⬡</span>
+      <span class="nav-logo-text">SENTINEL</span>
+    </div>
+    <div class="auth-card">
+      <div class="auth-card-header">
+        <h1 class="auth-title">New Operator</h1>
+        <p class="auth-sub">Register your credentials to request system access.</p>
+      </div>
+
+      {% if error %}
+      <div class="auth-error" id="signup-error-box">{{ error }}</div>
+      {% endif %}
+
+      <form class="auth-form" method="POST" action="/signup" id="signup-form">
+        <div class="form-group">
+          <label for="military_id" class="form-label">Military ID</label>
+          <div class="form-input-wrap">
+            <span class="form-icon">◈</span>
+            <input type="text" id="military_id" name="military_id" class="form-input"
+                   placeholder="e.g. MIL-2024-0042" required autocomplete="off"/>
+          </div>
+          <span class="form-hint">Your unique military identification number</span>
+        </div>
+
+        <div class="form-group">
+          <label for="post" class="form-label">Post / Unit</label>
+          <div class="form-input-wrap">
+            <span class="form-icon">◇</span>
+            <select id="post" name="post" class="form-input form-select" required>
+              <option value="" disabled selected>Select your post</option>
+              <option value="Infantry Division">Infantry Division</option>
+              <option value="Armored Corps">Armored Corps</option>
+              <option value="Artillery Regiment">Artillery Regiment</option>
+              <option value="Air Defense">Air Defense</option>
+              <option value="Signal Corps">Signal Corps</option>
+              <option value="Intelligence Corps">Intelligence Corps</option>
+              <option value="Engineering Corps">Engineering Corps</option>
+              <option value="Medical Corps">Medical Corps</option>
+              <option value="Special Forces">Special Forces</option>
+              <option value="Naval Command">Naval Command</option>
+              <option value="Air Force">Air Force</option>
+              <option value="Cyber Command">Cyber Command</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <div class="form-input-wrap">
+            <span class="form-icon">◉</span>
+            <input type="password" id="password" name="password" class="form-input"
+                   placeholder="Minimum 8 characters" required minlength="8"/>
+            <button type="button" class="form-eye" id="toggle-pwd" aria-label="Toggle password">◎</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirm_password" class="form-label">Confirm Password</label>
+          <div class="form-input-wrap">
+            <span class="form-icon">◉</span>
+            <input type="password" id="confirm_password" name="confirm_password" class="form-input"
+                   placeholder="Re-enter password" required minlength="8"/>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="signup-submit">
+          <span id="signup-btn-text">Register Account</span>
+        </button>
+      </form>
+
+      <p class="auth-switch">Already registered? <a href="/login" class="auth-link" id="go-login">Sign in here</a></p>
+    </div>
+  </div>
+
+  <!-- Right Panel -->
+  <div class="auth-visual">
+    <div class="auth-visual-content">
+      <div class="auth-visual-tag">New Operator Registration</div>
+      <h2 class="auth-visual-title">Join the<br/>Intelligence Network</h2>
+      <div class="auth-visual-list">
+        <div class="auth-visual-item">◎ Access mission-grade video analysis</div>
+        <div class="auth-visual-item">◈ Upload and process field footage</div>
+        <div class="auth-visual-item">◆ Review detection reports</div>
+        <div class="auth-visual-item">◇ Collaborate with your unit</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const btn = document.getElementById('toggle-pwd');
+  const inp = document.getElementById('password');
+  if(btn) btn.addEventListener('click', () => {
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  });
+  const form = document.getElementById('signup-form');
+  if(form) form.addEventListener('submit', (e) => {
+    const p1 = document.getElementById('password').value;
+    const p2 = document.getElementById('confirm_password').value;
+    if(p1 !== p2){
+      e.preventDefault();
+      alert('Passwords do not match.');
+      return;
+    }
+    const t = document.getElementById('signup-btn-text');
+    if(t) t.textContent = 'Registering…';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign In — SENTINEL</title>
+  <meta name="description" content="Authorized access to SENTINEL military detection platform."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body class="auth-page">
+
+<div class="auth-layout">
+  <!-- Left Panel -->
+  <div class="auth-panel">
+    <a href="/" class="auth-back" id="auth-back">← Back</a>
+    <div class="auth-brand">
+      <span class="nav-logo-icon">⬡</span>
+      <span class="nav-logo-text">SENTINEL</span>
+    </div>
+    <div class="auth-card">
+      <div class="auth-card-header">
+        <h1 class="auth-title">Operator Sign In</h1>
+        <p class="auth-sub">Enter your credentials to access the platform.</p>
+      </div>
+
+      {% if error %}
+      <div class="auth-error" id="auth-error-box">{{ error }}</div>
+      {% endif %}
+
+      <form class="auth-form" method="POST" action="/login" id="login-form">
+        <div class="form-group">
+          <label for="military_id" class="form-label">Military ID</label>
+          <div class="form-input-wrap">
+            <span class="form-icon">◈</span>
+            <input type="text" id="military_id" name="military_id" class="form-input"
+                   placeholder="e.g. MIL-2024-0042" required autocomplete="off"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <div class="form-input-wrap">
+            <span class="form-icon">◉</span>
+            <input type="password" id="password" name="password" class="form-input"
+                   placeholder="Enter password" required/>
+            <button type="button" class="form-eye" id="toggle-pwd" aria-label="Toggle password">◎</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="login-submit">
+          <span id="login-btn-text">Access System</span>
+        </button>
+      </form>
+
+      <p class="auth-switch">New operator? <a href="/signup" class="auth-link" id="go-signup">Register here</a></p>
+    </div>
+  </div>
+
+  <!-- Right Panel -->
+  <div class="auth-visual">
+    <div class="auth-visual-content">
+      <div class="auth-visual-tag">Secure Access Required</div>
+      <h2 class="auth-visual-title">Defense Intelligence<br/>Platform</h2>
+      <div class="auth-visual-list">
+        <div class="auth-visual-item">◎ Frame-by-frame AI analysis</div>
+        <div class="auth-visual-item">◈ Real-time equipment detection</div>
+        <div class="auth-visual-item">◆ Operator activity tracking</div>
+        <div class="auth-visual-item">◇ Secure mission dashboard</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const btn = document.getElementById('toggle-pwd');
+  const inp = document.getElementById('password');
+  if(btn) btn.addEventListener('click', () => {
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  });
+  const form = document.getElementById('login-form');
+  if(form) form.addEventListener('submit', () => {
+    const t = document.getElementById('login-btn-text');
+    if(t) t.textContent = 'Authenticating…';
+  });
+</script>
+</body>
+</html>

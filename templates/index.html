@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SENTINEL — Military Equipment Detection Platform</title>
+  <meta name="description" content="AI-powered military equipment detection using YOLOv11, OpenCV, and DeepSORT. Frame-by-frame video analysis for defense intelligence."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────────────────── -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <span class="nav-logo-icon">⬡</span>
+      <span class="nav-logo-text">SENTINEL</span>
+    </div>
+    <div class="nav-links">
+      <a href="#about"   class="nav-link">About</a>
+      <a href="#how"     class="nav-link">How It Works</a>
+      <a href="#stack"   class="nav-link">Technology</a>
+      <a href="/login"   class="nav-btn">Sign In</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────────────────── -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Defense Intelligence Platform</div>
+    <h1 class="hero-title">Military Equipment<br/>Detection System</h1>
+    <p class="hero-sub">Upload mission footage. Our AI identifies and tracks military equipment frame by frame — delivering precise, actionable intelligence.</p>
+    <div class="hero-actions">
+      <a href="/login"  class="btn btn-primary" id="hero-signin">Sign In</a>
+      <a href="/signup" class="btn btn-outline" id="hero-signup">New Member</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-val">YOLOv11</span><span class="stat-label">Detection Engine</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-val">DeepSORT</span><span class="stat-label">Object Tracking</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-val">Frame-by-Frame</span><span class="stat-label">Analysis</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="tank-scroll-container" id="tankScroll">
+      <img src="/static/images/tank_frame_1.png" class="tank-frame active" id="tf1" alt="tank"/>
+      <img src="/static/images/tank_frame_2.png" class="tank-frame" id="tf2" alt="tank"/>
+      <img src="/static/images/tank_frame_3.png" class="tank-frame" id="tf3" alt="tank"/>
+      <img src="/static/images/tank_frame_4.png" class="tank-frame" id="tf4" alt="tank"/>
+      <img src="/static/images/tank_frame_5.png" class="tank-frame" id="tf5" alt="tank"/>
+    </div>
+    <div class="hero-overlay-box">
+      <span class="det-label">Detection Active</span>
+      <span class="det-dot"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ── SCROLL SPACER for tank animation ──────────────────────────── -->
+<div class="scroll-spacer" id="scrollSpacer"></div>
+
+<!-- ── ABOUT ─────────────────────────────────────────────────────── -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <div class="section-tag">About SENTINEL</div>
+    <h2 class="section-title">What We Do</h2>
+    <p class="section-desc">SENTINEL is a classified-grade military intelligence platform designed to automate the identification of military assets from video footage. Built for defense analysts and field intelligence officers, it removes manual review entirely — giving commanders accurate equipment counts in minutes, not hours.</p>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-icon">◎</div>
+        <h3>Automated Detection</h3>
+        <p>Identifies tanks, aircraft, artillery, vehicles, and personnel automatically from uploaded video.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-icon">◈</div>
+        <h3>Frame-Level Precision</h3>
+        <p>Every single frame is analyzed independently, ensuring no equipment goes undetected regardless of speed or motion.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-icon">◇</div>
+        <h3>Secure Access</h3>
+        <p>Military-grade authentication via unique Military ID ensures only authorized personnel access the system.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-icon">◆</div>
+        <h3>Real-Time Dashboard</h3>
+        <p>Track detections, monitor active operators, and review historical analyses through a unified command dashboard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ───────────────────────────────────────────────── -->
+<section class="section section-dark" id="how">
+  <div class="section-inner">
+    <div class="section-tag">Process</div>
+    <h2 class="section-title">How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h3>Authenticate</h3>
+          <p>Sign in with your Military ID and password. New operators register with their unit post for access.</p>
+        </div>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h3>Upload Footage</h3>
+          <p>Upload mission video in any standard format — MP4, AVI, MOV, MKV. Up to 500MB per session.</p>
+        </div>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h3>AI Analysis</h3>
+          <p>YOLOv11 processes every frame via OpenCV pipeline. DeepSORT tracks object persistence across frames.</p>
+        </div>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <h3>Review Results</h3>
+          <p>Dashboard displays all detected equipment, total appearance counts, and frame-level timestamps.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TECHNOLOGY STACK ───────────────────────────────────────────── -->
+<section class="section" id="stack">
+  <div class="section-inner">
+    <div class="section-tag">Technology</div>
+    <h2 class="section-title">Built On</h2>
+    <div class="tech-grid">
+      <div class="tech-item"><span class="tech-name">Python</span><span class="tech-role">Core Runtime</span></div>
+      <div class="tech-item"><span class="tech-name">YOLOv11 / v12</span><span class="tech-role">Detection Model</span></div>
+      <div class="tech-item"><span class="tech-name">OpenCV</span><span class="tech-role">Video Processing</span></div>
+      <div class="tech-item"><span class="tech-name">DeepSORT</span><span class="tech-role">Object Tracking</span></div>
+      <div class="tech-item"><span class="tech-name">TensorFlow / PyTorch</span><span class="tech-role">Model Backend</span></div>
+      <div class="tech-item"><span class="tech-name">Flask</span><span class="tech-role">Web Framework</span></div>
+      <div class="tech-item"><span class="tech-name">Roboflow</span><span class="tech-role">Inference API</span></div>
+      <div class="tech-item"><span class="tech-name">SQLite</span><span class="tech-role">Data Persistence</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <span class="nav-logo-icon">⬡</span>
+      <span class="nav-logo-text">SENTINEL</span>
+    </div>
+    <p class="footer-note">Military Equipment Detection Platform — Authorized Personnel Only</p>
+    <div class="footer-links">
+      <a href="/login">Sign In</a>
+      <a href="/signup">Register</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>

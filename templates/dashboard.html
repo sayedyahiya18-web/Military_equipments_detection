@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — SENTINEL</title>
+  <meta name="description" content="SENTINEL command dashboard for military equipment detection and analysis."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body class="dash-page">
+
+<!-- Top Bar -->
+<header class="dash-header" id="dash-header">
+  <div class="dash-header-inner">
+    <div class="dash-brand">
+      <span class="nav-logo-icon">⬡</span>
+      <span class="nav-logo-text">SENTINEL</span>
+      <span class="dash-divider">|</span>
+      <span class="dash-label">Command Dashboard</span>
+    </div>
+    <div class="dash-user-area">
+      <div class="dash-user-info">
+        <span class="dash-user-id" id="dash-user-id">{{ user.military_id }}</span>
+        <span class="dash-user-post">{{ user.post }}</span>
+      </div>
+      <a href="/logout" class="btn btn-sm btn-outline" id="logout-btn">Sign Out</a>
+    </div>
+  </div>
+</header>
+
+<main class="dash-main">
+  <!-- ── Sidebar Tabs ──────────────────────────────────────── -->
+  <aside class="dash-sidebar" id="dash-sidebar">
+    <button class="dash-tab active" data-tab="overview" id="tab-overview">
+      <span class="tab-icon">◎</span>Overview
+    </button>
+    <button class="dash-tab" data-tab="upload" id="tab-upload">
+      <span class="tab-icon">◈</span>Upload Video
+    </button>
+    <button class="dash-tab" data-tab="results" id="tab-results">
+      <span class="tab-icon">◆</span>Analysis Results
+    </button>
+    <button class="dash-tab" data-tab="personnel" id="tab-personnel">
+      <span class="tab-icon">◇</span>Active Personnel
+    </button>
+    <button class="dash-tab" data-tab="history" id="tab-history">
+      <span class="tab-icon">▣</span>History
+    </button>
+  </aside>
+
+  <!-- ── Content Panels ──────────────────────────────────────── -->
+  <div class="dash-content" id="dash-content">
+
+    <!-- OVERVIEW PANEL -->
+    <div class="dash-panel active" id="panel-overview">
+      <div class="panel-header">
+        <h2 class="panel-title">System Overview</h2>
+        <span class="panel-time" id="panel-time"></span>
+      </div>
+      <div class="overview-cards">
+        <div class="ov-card">
+          <div class="ov-card-icon">◎</div>
+          <div class="ov-card-body">
+            <span class="ov-card-val" id="ov-total-analyses">{{ analyses|length }}</span>
+            <span class="ov-card-label">Total Analyses</span>
+          </div>
+        </div>
+        <div class="ov-card">
+          <div class="ov-card-icon">◈</div>
+          <div class="ov-card-body">
+            <span class="ov-card-val" id="ov-completed">{{ analyses|selectattr('status','equalto','done')|list|length }}</span>
+            <span class="ov-card-label">Completed</span>
+          </div>
+        </div>
+        <div class="ov-card">
+          <div class="ov-card-icon">◆</div>
+          <div class="ov-card-body">
+            <span class="ov-card-val" id="ov-processing">{{ analyses|selectattr('status','equalto','processing')|list|length }}</span>
+            <span class="ov-card-label">Processing</span>
+          </div>
+        </div>
+        <div class="ov-card">
+          <div class="ov-card-icon">◇</div>
+          <div class="ov-card-body">
+            <span class="ov-card-val" id="ov-active-users">—</span>
+            <span class="ov-card-label">Active Personnel</span>
+          </div>
+        </div>
+      </div>
+      <div class="overview-quick">
+        <h3 class="sub-title">Quick Actions</h3>
+        <div class="quick-actions">
+          <button class="quick-btn" id="qa-upload" onclick="switchTab('upload')">
+            <span>◈</span> Upload New Video
+          </button>
+          <button class="quick-btn" id="qa-personnel" onclick="switchTab('personnel')">
+            <span>◇</span> View Active Personnel
+          </button>
+          <button class="quick-btn" id="qa-history" onclick="switchTab('history')">
+            <span>▣</span> View Analysis History
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- UPLOAD PANEL -->
+    <div class="dash-panel" id="panel-upload">
+      <div class="panel-header">
+        <h2 class="panel-title">Upload Mission Footage</h2>
+      </div>
+      <div class="upload-zone" id="upload-zone">
+        <div class="upload-zone-inner" id="upload-drop">
+          <div class="upload-icon">▲</div>
+          <p class="upload-text">Drag and drop your video file here</p>
+          <p class="upload-sub">or click to browse — MP4, AVI, MOV, MKV (max 500MB)</p>
+          <input type="file" id="video-input" accept=".mp4,.avi,.mov,.mkv,.wmv" hidden/>
+          <button class="btn btn-primary" id="browse-btn">Select File</button>
+        </div>
+      </div>
+      <div class="upload-selected" id="upload-selected" style="display:none;">
+        <div class="selected-file">
+          <span class="selected-icon">▶</span>
+          <div class="selected-info">
+            <span class="selected-name" id="selected-name"></span>
+            <span class="selected-size" id="selected-size"></span>
+          </div>
+          <button class="btn btn-sm btn-outline" id="remove-file">Remove</button>
+        </div>
+        <button class="btn btn-primary btn-full" id="start-analysis">
+          <span id="upload-btn-text">Begin Analysis</span>
+        </button>
+      </div>
+      <!-- Progress Bar -->
+      <div class="progress-area" id="progress-area" style="display:none;">
+        <div class="progress-header">
+          <span class="progress-label" id="progress-label">Uploading…</span>
+          <span class="progress-pct" id="progress-pct">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p class="progress-sub" id="progress-sub">Initializing detection pipeline</p>
+      </div>
+
+      <!-- IMAGE UPLOAD BLOCK -->
+      <div class="panel-header" style="margin-top: 48px;">
+        <h2 class="panel-title">Upload Mission Static (Image)</h2>
+      </div>
+      <div class="upload-zone" id="upload-zone-img">
+        <div class="upload-zone-inner" id="upload-drop-img">
+          <div class="upload-icon">📷</div>
+          <p class="upload-text">Drag and drop your mission photo here</p>
+          <p class="upload-sub">or click to browse — JPG, PNG, WEBP (max 20MB)</p>
+          <input type="file" id="image-input" accept=".jpg,.jpeg,.png,.webp,.bmp" hidden/>
+          <button class="btn btn-primary" id="browse-img-btn">Select Image</button>
+        </div>
+      </div>
+      <div class="upload-selected" id="upload-selected-img" style="display:none;">
+        <div class="selected-file">
+          <span class="selected-icon">📷</span>
+          <div class="selected-info">
+            <span class="selected-name" id="selected-name-img"></span>
+            <span class="selected-size" id="selected-size-img"></span>
+          </div>
+          <button class="btn btn-sm btn-outline" id="remove-img-btn">Remove</button>
+        </div>
+        <button class="btn btn-primary btn-full" id="start-image-analysis">
+          <span id="upload-img-btn-text">Begin Image Analysis</span>
+        </button>
+      </div>
+      <!-- Image Progress Bar -->
+      <div class="progress-area" id="progress-area-img" style="display:none;">
+        <div class="progress-header">
+          <span class="progress-label" id="progress-label-img">Uploading image…</span>
+          <span class="progress-pct" id="progress-pct-img">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill-img"></div>
+        </div>
+        <p class="progress-sub" id="progress-sub-img">Sent to AI analysis node</p>
+      </div>
+    </div>
+
+    <!-- RESULTS PANEL -->
+    <div class="dash-panel" id="panel-results">
+      <div class="panel-header">
+        <h2 class="panel-title">Analysis Results</h2>
+        <button class="btn btn-sm btn-outline" onclick="switchTab('upload')">
+          <span>◈</span> New Analysis
+        </button>
+      </div>
+      <div class="results-empty" id="results-empty">
+        <p>No analysis selected. Upload a video or select one from History.</p>
+      </div>
+      <div class="results-content" id="results-content" style="display:none;">
+        <div class="results-layout">
+          <!-- Video Side -->
+          <div class="results-video-side">
+            <h3 class="sub-title">Mission Intelligence</h3>
+            <div class="video-player-wrap" id="results-media-wrap">
+              <video id="results-video" controls class="video-player">
+                Your browser does not support the video tag.
+              </video>
+              <img id="results-image" class="video-player" style="display:none;" />
+            </div>
+            <div class="results-summary-cards" id="results-summary-cards"></div>
+          </div>
+
+          <!-- Data Side -->
+          <div class="results-data-side">
+            <div class="results-section">
+              <h3 class="sub-title">Detected Equipment</h3>
+              <div class="equip-table-wrap">
+                <table class="equip-table" id="equip-table">
+                  <thead>
+                    <tr>
+                      <th>Equipment Type</th>
+                      <th>Total Detections</th>
+                      <th>Frames Appeared</th>
+                      <th>First Seen</th>
+                      <th>Last Seen</th>
+                    </tr>
+                  </thead>
+                  <tbody id="equip-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="results-section">
+              <h3 class="sub-title">Detection Distribution</h3>
+              <div class="chart-container" id="chart-container"></div>
+            </div>
+            <div class="results-section">
+              <h3 class="sub-title">Frame-Level Detections</h3>
+              <div class="frame-log" id="frame-log"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PERSONNEL PANEL -->
+    <div class="dash-panel" id="panel-personnel">
+      <div class="panel-header">
+        <h2 class="panel-title">Active Personnel</h2>
+        <button class="btn btn-sm btn-outline" id="refresh-personnel" onclick="loadPersonnel()">Refresh</button>
+      </div>
+      <div class="personnel-grid" id="personnel-grid">
+        <p class="loading-text">Loading active operators…</p>
+      </div>
+    </div>
+
+    <!-- HISTORY PANEL -->
+    <div class="dash-panel" id="panel-history">
+      <div class="panel-header">
+        <h2 class="panel-title">Analysis History</h2>
+      </div>
+      <div class="history-list" id="history-list">
+        {% for a in analyses %}
+        <div class="history-row" data-id="{{ a.id }}">
+          <div class="history-file">
+            <span class="history-icon">▶</span>
+            <div>
+              <span class="history-name">{{ a.filename }}</span>
+              <span class="history-date">{{ a.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+            </div>
+          </div>
+          <div class="history-meta">
+            <span class="history-status status-{{ a.status }}">{{ a.status }}</span>
+            {% if a.status == 'done' %}
+            <button class="btn btn-sm btn-primary" onclick="viewAnalysis({{ a.id }})">View Results</button>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+        {% if not analyses %}
+        <p class="empty-text">No analyses yet. Upload your first video to start.</p>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>
